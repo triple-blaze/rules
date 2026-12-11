@@ -1,6 +1,12 @@
 # Writing style: canonical rules
 
 > Single source of truth for how Claude writes, in chat and in deliverables.
+> Revised 2026-12-11: rewrote 5.3 item 4 so an action that sets a value is a
+> fill list in the order Ian works through it, with every value filled in.
+> Revised 2026-11-27: replaced the worked example section in 5.3 item 5 with
+> the question file layout Ian Ratner adopted, for every question file in For Ian.
+> Revised 2026-11-24: added the worked example section to 5.3 item 5, for every
+> question file in For Ian.
 > Revised 2026-11-19: added 5.3.1, so a decision or an action names the work in
 > plain words before it names a branch, a pull request or a Jira key.
 > Merged 2026-08-18 from 12 project audits and 19 correction threads.
@@ -813,6 +819,81 @@ every reply, however short. Where a heading has nothing under it, write `None.`
 3. `OPEN` lists work waiting on someone other than Ian, naming who holds it.
 4. `ACTIONS FOR ME` lists what only Ian can do, numbered, ordered so the first
    unblocks the most. Each names where to do it, with a full link where one exists.
+
+   An action that sets or changes a value in any system (a secret, a token, a
+   setting, a dashboard field, a 1Password item) is written as a fill list, so
+   Ian never guesses and never goes back and forth between steps. Source: Ian
+   Ratner, December 4, 2026, after a token request named the secret and left its
+   settings out. Fill list layout: Ian Ratner, December 11, 2026, after the
+   document copy setup in https://github.com/lasting-mark/ignition/pull/1899 gave
+   9 parts per action and sent him back to an earlier action for each
+   environment and each key. The fill list follows these rules:
+
+   1. Open with what the list sets up and why, in 1 or 2 sentences, and anything
+      to have ready first: the account to sign in as, the role it needs, or an
+      earlier step that has to be finished.
+   2. Order the list the way Ian works through it, as parts named by the place
+      he is in, such as `Part A: make the 2 keys in the main projects, in
+      Supabase` and `Part B: the production environment, in GitHub`. A part
+      never sends him back to an earlier part. Where 2 environments or 2
+      projects need the same thing, each gets its own part or step, written in
+      full. Never write `repeat for staging` or `the same way as above`.
+   3. Each part opens with the full link to the exact page, then numbered
+      clicks to the form, naming each button and menu as the screen shows it.
+   4. Each form is a table with the columns Field and Enter, in the order the
+      screen shows its fields: the exact text to type, each menu choice, each box
+      to tick or leave clear, `leave blank` for an empty field, and the expiry.
+      Where the system shows a secret only once, the step says so and says to
+      copy it before closing the page.
+   5. Every value is filled in: project IDs, addresses, item names, environment
+      names, and dates. No placeholder such as `<project ref>` or `<date>`
+      reaches Ian. Where Claude cannot find a value, it asks Ian for that value
+      before writing the list, or names the field and says why it is missing.
+   6. Where a value goes into 1Password, the 1Password table follows straight
+      after the step that makes the value: the vault, the item's name, its type,
+      and every field with its value, the note included. Where a value goes into
+      1Password nowhere, the list says why.
+   7. Every other place a value is pasted, such as a GitHub environment secret,
+      a Vercel setting, or `~/.zshrc`, is in the part for that place, as a table
+      with the columns Name and Value. A value made earlier in the list names the
+      1Password item it comes from and the part that made it.
+   8. What makes the change take effect, how to check it worked, and the old
+      value to revoke or delete each appear as a step in the part where Ian does
+      it. A last part covers the first run or the check, and says what Claude
+      reads afterwards to confirm it.
+   9. Work Claude can do itself, such as committing a file or opening a pull
+      request, is done and reported under `DONE`. It is never a step in the
+      list.
+
+   Where the list runs longer than a few lines, it goes in the body of the reply
+   under its own heading, and the `ACTIONS FOR ME` line names the list and the
+   parts in 1 line. A pull request's Actions for Ian section uses the same
+   layout.
+
+   Where the session cannot confirm a field's exact label or choices from the
+   system's own documentation, it says which field and why, once, and gives its
+   best reading. Where a step needs a role Ian may lack, it says which role.
+
+   Two rules for 1Password items. Source: Ian Ratner, December 4, 2026.
+
+   - The name of any 1Password item that a program reads through 1Password's
+     API, its command-line tool, or a secret reference (`op://...`) has no colon,
+     because a colon breaks the reference. Use a hyphen or the words alone, such
+     as `Supabase token - GitHub Preview branch reset`.
+   - Instructions to create an item of type API Credential give the value for
+     each of its 8 fields, in this order, and say "leave blank" for a field left
+     empty: key name, credential, type, filename, valid from, expires, hostname,
+     and notes. The type is 1 of 4 values: Bearer Token, JSON Credentials, JSON
+     Web Token, or Other.
+
+   Every place a secret or key is added gets its note, written out in full ready
+   to paste: the 1Password item's notes, a Vercel environment variable's Note, a
+   GitHub secret's description where the form has one, and any other system's
+   note or description field. Each note says what the value does, which
+   environment it serves, where else the same value is kept, and the date it was
+   created. Where a form has no note field, say so. Source: Ian Ratner, December
+   10, 2026, after the production email hook instructions gave the 1Password
+   note and left the 2 Vercel notes out.
 5. `DECISIONS FOR ME` lists each open decision in 1 numbered line: the question,
    the recommendation, and a link to its details. A decision about the build links
    to its Question in Jira. Any other decision links to a Markdown file in
@@ -821,6 +902,44 @@ every reply, however short. Where a heading has nothing under it, write `None.`
    for the recommendation. A chat that cannot reach the Mac writes the file to
    `claude/for-ian/` in the project and links that. Ian answers by number, such
    as `1 yes`.
+
+   Each of these question files follows this layout, in this order. Source: Ian
+   Ratner, November 27, 2026, replacing the worked example section he set on
+   November 24, 2026.
+
+   1. The title line starts with the Jira key, such as `# IGN-1316: Who records
+      an agent's last business date`, so Ian can paste it into another chat.
+      Where no Jira item exists yet, it names the item the question follows
+      from, such as `# IGN-1329 follow-up: ...`.
+   2. `The roles in this case`: a table of each role involved, with 1 named
+      person per role and what they do in the case. Label every invented name
+      and detail as invented.
+   3. `Where the roles sit in the hierarchy`: a plain-text drawing in a code
+      block, where a hierarchy applies.
+   4. `What <person> is trying to do`: a short paragraph and a plain-text
+      workflow drawing.
+   5. `The problem`, in business words, ending with the question in 1 sentence.
+   6. `The options`. Under each option's own heading, with the recommended one
+      marked in it: what the person sees and does, a plain-text workflow drawing,
+      and a plain-text drawing of what each role sees or does under that option.
+   7. `My recommendation` and the reason.
+   8. `How <option> follows the earlier decisions`. Open with a 1-line count,
+      such as `A follows 6 of the 7 sources`, then a table with the columns
+      Source, What it says, Does <option> follow it? (a plain Yes or No first),
+      and The gap, where <option> does not (None, or the gap). Write each gap as
+      what a named person can or cannot do and what they do instead, and what
+      closes the gap, in business words, with no file names, cell values, or
+      build steps. Include the project's access principles only where the
+      question changes who sees or does something, and name the principles that
+      do not apply. Where none applies, say so in 1 line, and never call the
+      table a principles table. A No against a decision Ian made says that the
+      answer would overrule it.
+   9. `Supporting information`: sources, counts, and anything corrected from an
+      earlier version of the file.
+
+   Cite every step to a story, a decision file, or the prototype. A file with
+   more than 1 point gives the shared roles and hierarchy once, then repeats
+   items 4 to 8 for each point under its own heading.
 6. An unanswered decision carries forward as the same 1 line and the same link.
 7. When Ian answers, the chat records the answer and its date at the top of the
    file and moves it into `for-ian/Answered/`.
